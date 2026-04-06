@@ -45,12 +45,14 @@
           We could not find the requested project.
         </p>
 
-        <a
+        <button
+          class="page__back"
+          iconStart="@tui.arrow-left"
           tuiLink
           [routerLink]="['/projects']"
-        >
-          Go back to projects
-        </a>
+          type="button"
+          [textContent]="'Go back to projects'"
+        ></button>
       </div>
     }
   }
