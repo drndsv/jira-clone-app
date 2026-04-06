@@ -1,0 +1,10 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+@Component({
+  selector: 'app-project-details',
+  imports: [],
+  templateUrl: './project-details.component.html',
+  styleUrl: './project-details.component.less',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ProjectDetailsComponent {}
