@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+.page {
+  padding: 24px;
+
+  &__eyebrow {
+    margin-top: 8px;
+    font: var(--tui-font-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+  }
+
+  &__title {
+    margin: 8px 0 0 0;
+    font: var(--tui-typography-heading-h3);
+  }
+
+  &__subtitle {
+    margin-top: 8px;
+    color: #6b7280;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  &__content {
+    margin-bottom: 20px;
+  }
+
+  &__id {
+    margin: 0 0 12px;
+    font: var(--tui-font-text-s);
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    font: var(--tui-typography-heading-h6);
+    font-weight: 600;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+.empty-state {
+  padding: 32px;
+  border: 1px dashed #d1d5db;
+  border-radius: 20px;
+  background: #ffffff;
+
+  &__title {
+    margin: 0 0 8px;
+    font: var(--tui-font-heading-5);
+  }
+
+  &__text {
+    margin: 0;
+    color: #6b7280;
+  }
+}
