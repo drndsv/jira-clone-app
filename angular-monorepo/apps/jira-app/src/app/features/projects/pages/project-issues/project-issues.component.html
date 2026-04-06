@@ -1,6 +1,14 @@
 <section class="page">
   @if (projectId$ | async; as projectId) {
     <div class="page__header">
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/projects', projectId]"
+        type="button"
+        [textContent]="'Back to project'"
+      ></button>
       <p class="page__eyebrow">Project issues</p>
       <h1 class="page__title">Issues for {{ projectId }}</h1>
       <p class="page__subtitle">Tasks related to the selected project</p>
@@ -40,12 +48,5 @@
       }
     }
   }
-  <button
-    class="page__back"
-    iconStart="@tui.arrow-left"
-    tuiLink
-    [routerLink]="['/projects']"
-    type="button"
-    [textContent]="'Back to projects'"
-  ></button>
+
 </section>

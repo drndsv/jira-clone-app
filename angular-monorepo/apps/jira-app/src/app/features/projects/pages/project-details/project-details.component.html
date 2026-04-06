@@ -2,6 +2,14 @@
   @if (project$ | async; as project) {
     @if (project) {
       <div class="page__header">
+        <button
+          class="page__back"
+          iconStart="@tui.arrow-left"
+          tuiLink
+          [routerLink]="['/projects']"
+          type="button"
+          [textContent]="'Back to projects'"
+        ></button>
         <p class="page__eyebrow">Project details</p>
         <h1 class="page__title">{{ project.name }}</h1>
         <p class="page__subtitle">Project key: {{ project.id }}</p>
@@ -46,12 +54,4 @@
       </div>
     }
   }
-  <button
-    class="page__back"
-    iconStart="@tui.arrow-left"
-    tuiLink
-    [routerLink]="['/projects']"
-    type="button"
-    [textContent]="'Back to projects'"
-  ></button>
 </section>
