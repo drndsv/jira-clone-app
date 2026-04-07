@@ -3,9 +3,7 @@
     <div>
       <p class="page__eyebrow">Jira clone</p>
       <h1 class="page__title">Projects</h1>
-      <p class="page__subtitle">
-        List of all available projects
-      </p>
+      <p class="page__subtitle">List of all available projects</p>
     </div>
   </div>
 
@@ -20,10 +18,7 @@
             </div>
 
             <div class="project-card__actions">
-              <a
-                tuiLink
-                [routerLink]="['/projects', project.id]"
-              >
+              <a tuiLink [routerLink]="['/projects', project.id]">
                 Open project
               </a>
 

@@ -1,25 +1,12 @@
 <div class="layout">
-  <tui-app-bar
-    size="l"
-    class="layout__header"
-  >
+  <tui-app-bar size="l" class="layout__header">
     <div class="layout__bar">
       <div class="layout__left">
         <nav class="layout__nav">
-          <a
-            tuiLink
-            [routerLink]="['/projects']"
-          >
-            Projects
-          </a>
+          <a tuiLink [routerLink]="['/projects']"> Projects </a>
 
           @if (user?.role === 'admin' || user?.role === 'teamlead') {
-            <a
-              tuiLink
-              [routerLink]="['/admin/users']"
-            >
-              Admin
-            </a>
+            <a tuiLink [routerLink]="['/admin/users']"> Admin </a>
           }
         </nav>
       </div>
@@ -30,12 +17,7 @@
             {{ user.fullName }} ({{ user.role }})
           </span>
         } @else {
-          <a
-            tuiLink
-            [routerLink]="['/login']"
-          >
-            Login
-          </a>
+          <a tuiLink [routerLink]="['/login']"> Login </a>
         }
       </div>
     </div>

@@ -19,10 +19,7 @@
             </div>
 
             <div class="user-card__actions">
-              <a
-                tuiLink
-                [routerLink]="['/admin/users', user.id]"
-              >
+              <a tuiLink [routerLink]="['/admin/users', user.id]">
                 Open profile
               </a>
             </div>
@@ -32,7 +29,9 @@
     } @else {
       <div class="empty-state">
         <h2 class="empty-state__title">No users found</h2>
-        <p class="empty-state__text">There are no users to display right now.</p>
+        <p class="empty-state__text">
+          There are no users to display right now.
+        </p>
       </div>
     }
   }

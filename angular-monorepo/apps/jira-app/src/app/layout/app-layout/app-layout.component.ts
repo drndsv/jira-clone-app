@@ -6,15 +6,9 @@ import { TuiAppBar } from '@taiga-ui/layout';
 import { User } from '../../core/models/user.model';
 import { AuthService } from '../../core/services/auth.service';
 
-
 @Component({
   selector: 'app-layout',
-  imports: [
-    TuiAppBar,
-    RouterLink,
-    TuiLink,
-    RouterOutlet,
-  ],
+  imports: [TuiAppBar, RouterLink, TuiLink, RouterOutlet],
   templateUrl: './app-layout.component.html',
   styleUrl: './app-layout.component.less',
   changeDetection: ChangeDetectionStrategy.OnPush,

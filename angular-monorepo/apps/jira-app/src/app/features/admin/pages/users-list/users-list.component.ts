@@ -7,7 +7,6 @@ import { Observable } from 'rxjs';
 import { User } from '../../../../core/models/user.model';
 import { DataService } from '../../../../core/services/data.service';
 
-
 @Component({
   selector: 'app-users-list',
   imports: [AsyncPipe, TuiLink, RouterLink],

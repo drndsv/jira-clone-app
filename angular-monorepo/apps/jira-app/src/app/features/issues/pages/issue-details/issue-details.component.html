@@ -36,10 +36,7 @@
       </div>
 
       <div class="details-card__actions">
-        <a
-          tuiLink
-          [routerLink]="getProjectLink(issueVm.issue)"
-        >
+        <a tuiLink [routerLink]="getProjectLink(issueVm.issue)">
           Open project
         </a>
       </div>
@@ -47,9 +44,7 @@
   } @else {
     <div class="empty-state">
       <h2 class="empty-state__title">Issue not found</h2>
-      <p class="empty-state__text">
-        We could not find the requested issue.
-      </p>
+      <p class="empty-state__text">We could not find the requested issue.</p>
 
       <button
         class="page__back"

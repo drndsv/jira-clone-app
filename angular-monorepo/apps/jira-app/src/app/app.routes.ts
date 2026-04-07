@@ -9,10 +9,10 @@ import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 export const appRoutes: Route[] = [
-    {
-      path: '',
-      component: AppLayoutComponent,
-      children: [
+  {
+    path: '',
+    component: AppLayoutComponent,
+    children: [
       {
         path: '',
         pathMatch: 'full',
@@ -42,11 +42,12 @@ export const appRoutes: Route[] = [
       },
       {
         path: 'browse/:issueKey',
-        component:IssueDetailsComponent,
+        component: IssueDetailsComponent,
       },
       {
         path: 'admin',
-        loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+        loadChildren: () =>
+          import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
       },
     ],
   },
@@ -57,5 +58,5 @@ export const appRoutes: Route[] = [
   {
     path: '**',
     component: NotFoundComponent,
-  }
+  },
 ];

@@ -8,11 +8,14 @@ export const adminGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   const authenticatedUser = authService.getAuthenticatedUser();
-  if (!authenticatedUser){
+  if (!authenticatedUser) {
     return router.createUrlTree(['/login']);
   }
 
-  if (authenticatedUser.role === 'admin' || authenticatedUser.role === 'teamlead'){
+  if (
+    authenticatedUser.role === 'admin' ||
+    authenticatedUser.role === 'teamlead'
+  ) {
     return true;
   }
 

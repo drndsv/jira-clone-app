@@ -26,8 +26,9 @@ export class ProjectDetailsComponent {
         this.dataService
           .loadProjects$()
           .pipe(
-            map((projects) =>
-              projects.find((project) => project.id === projectId) ?? null,
+            map(
+              (projects) =>
+                projects.find((project) => project.id === projectId) ?? null,
             ),
           ),
       ),
