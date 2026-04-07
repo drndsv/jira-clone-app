@@ -13,12 +13,14 @@
             Projects
           </a>
 
-          <a
-            tuiLink
-            [routerLink]="['/admin/users']"
-          >
-            Admin
-          </a>
+          @if (user?.role === 'admin' || user?.role === 'teamlead') {
+            <a
+              tuiLink
+              [routerLink]="['/admin/users']"
+            >
+              Admin
+            </a>
+          }
         </nav>
       </div>
 
