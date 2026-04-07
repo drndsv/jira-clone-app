@@ -1,2 +1,39 @@
-<h1>Users List</h1>
-<p>/admin/users</p>
+<section class="page">
+  <div class="page__header">
+    <div>
+      <p class="page__eyebrow">Administration</p>
+      <h1 class="page__title">Users</h1>
+      <p class="page__subtitle">List of all registered users</p>
+    </div>
+  </div>
+
+  @if (users$ | async; as users) {
+    @if (users.length > 0) {
+      <div class="users-list">
+        @for (user of users; track trackByUserId($index, user)) {
+          <article class="user-card">
+            <div class="user-card__content">
+              <p class="user-card__id">ID: {{ user.id }}</p>
+              <h2 class="user-card__title">{{ user.fullName }}</h2>
+              <p class="user-card__role">{{ user.role }}</p>
+            </div>
+
+            <div class="user-card__actions">
+              <a
+                tuiLink
+                [routerLink]="['/admin/users', user.id]"
+              >
+                Open profile
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h2 class="empty-state__title">No users found</h2>
+        <p class="empty-state__text">There are no users to display right now.</p>
+      </div>
+    }
+  }
+</section>
