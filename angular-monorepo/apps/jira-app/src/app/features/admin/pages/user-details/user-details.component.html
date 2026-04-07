@@ -1,0 +1,49 @@
+<section class="page">
+  @if (user$ | async; as user) {
+    <div class="page__header">
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/admin/users']"
+        type="button"
+        [textContent]="'Back to users'"
+      ></button>
+
+      <p class="page__eyebrow">User details</p>
+      <h1 class="page__title">{{ user.fullName }}</h1>
+      <p class="page__subtitle">User ID: {{ user.id }}</p>
+    </div>
+
+    <article class="details-card">
+      <div class="details-card__row">
+        <span class="details-card__label">ID</span>
+        <span class="details-card__value">{{ user.id }}</span>
+      </div>
+
+      <div class="details-card__row">
+        <span class="details-card__label">Full name</span>
+        <span class="details-card__value">{{ user.fullName }}</span>
+      </div>
+
+      <div class="details-card__row">
+        <span class="details-card__label">Role</span>
+        <span class="details-card__value">{{ user.role }}</span>
+      </div>
+    </article>
+  } @else {
+    <div class="empty-state">
+      <h2 class="empty-state__title">User not found</h2>
+      <p class="empty-state__text">We could not find the requested user.</p>
+
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/admin/users']"
+        type="button"
+        [textContent]="'Go back to users'"
+      ></button>
+    </div>
+  }
+</section>

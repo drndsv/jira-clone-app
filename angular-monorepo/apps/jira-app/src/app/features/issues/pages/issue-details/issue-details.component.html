@@ -1,0 +1,59 @@
+<section class="page">
+  @if (issueVm$ | async; as issueVm) {
+    <div class="page__header">
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="getProjectIssuesLink(issueVm.issue)"
+        type="button"
+        [textContent]="'Back to issues'"
+      ></button>
+      <p class="page__eyebrow">Issue details</p>
+      <h1 class="page__title">{{ issueVm.issue.name }}</h1>
+      <p class="page__subtitle">Issue key: {{ issueVm.issueKey }}</p>
+    </div>
+
+    <article class="details-card">
+      <div class="details-card__row">
+        <span class="details-card__label">Issue key</span>
+        <span class="details-card__value">{{ issueVm.issueKey }}</span>
+      </div>
+
+      <div class="details-card__row">
+        <span class="details-card__label">Project ID</span>
+        <span class="details-card__value">{{ issueVm.issue.projectId }}</span>
+      </div>
+
+      <div class="details-card__row">
+        <span class="details-card__label">Issue ID</span>
+        <span class="details-card__value">{{ issueVm.issue.id }}</span>
+      </div>
+
+      <div class="details-card__row">
+        <span class="details-card__label">Name</span>
+        <span class="details-card__value">{{ issueVm.issue.name }}</span>
+      </div>
+
+      <div class="details-card__actions">
+        <a tuiLink [routerLink]="getProjectLink(issueVm.issue)">
+          Open project
+        </a>
+      </div>
+    </article>
+  } @else {
+    <div class="empty-state">
+      <h2 class="empty-state__title">Issue not found</h2>
+      <p class="empty-state__text">We could not find the requested issue.</p>
+
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/projects']"
+        type="button"
+        [textContent]="'Go back to projects'"
+      ></button>
+    </div>
+  }
+</section>
