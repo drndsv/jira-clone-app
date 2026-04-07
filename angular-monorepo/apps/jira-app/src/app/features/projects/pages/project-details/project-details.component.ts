@@ -21,7 +21,7 @@ export class ProjectDetailsComponent {
 
   private readonly dataService = inject(DataService);
 
-  protected readonly project$: Observable<Project | undefined> =
+  protected readonly project$: Observable<Project | null> =
     this.activatedRoute.paramMap.pipe(
       map((params) => params.get('id')),
       switchMap((projectId) =>
@@ -29,7 +29,7 @@ export class ProjectDetailsComponent {
           .loadProjects$()
           .pipe(
             map((projects) =>
-              projects.find((project) => project.id === projectId),
+              projects.find((project) => project.id === projectId) ?? null,
             ),
           ),
       ),
