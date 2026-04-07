@@ -1,2 +1,20 @@
-<h1>Login Page</h1>
-<p>/login</p>
+<section class="page">
+  <div class="auth-card">
+    <p class="auth-card__eyebrow">Authorization</p>
+    <h1 class="auth-card__title">Login page</h1>
+    <p class="auth-card__text">
+      Authentication is not implemented in this demo application
+    </p>
+
+    <div class="auth-card__actions">
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/projects']"
+        type="button"
+        [textContent]="'Go to projects'"
+      ></button>
+    </div>
+  </div>
+</section>
