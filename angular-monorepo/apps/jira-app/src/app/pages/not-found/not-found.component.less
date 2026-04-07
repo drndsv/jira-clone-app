@@ -9,32 +9,21 @@
 }
 
 .not-found-card {
-  width: 100%;
   max-width: 520px;
-  padding: 32px;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  background: #ffffff;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  width: 100%;
   text-align: center;
 
   &__image {
-    width: 240px;
+    width: 160px;
     height: auto;
     margin: 0 auto 16px;
     display: block;
-    opacity: 0.9;
-    transition: transform 0.2s ease;
-
-    &:hover {
-      transform: scale(1.05);
-    }
   }
 
   &__code {
     margin: 0 0 8px;
-    font: var(--tui-typography-body-m);
-    font-weight: 650;
+    font: var(--tui-font-text-s);
+    font-weight: 600;
     color: #6b7280;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -50,8 +39,7 @@
     color: #6b7280;
   }
 
-  &__actions {
-    display: flex;
-    justify-content: center;
+  &__button {
+    margin-top: 8px;
   }
 }
