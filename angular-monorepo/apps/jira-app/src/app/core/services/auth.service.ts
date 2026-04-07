@@ -7,13 +7,9 @@ import { User } from '../models/user.model';
   providedIn: 'root',
 })
 export class AuthService {
-  private authenticatedUser: User | null = USERS_MOCK[0];
+  private readonly authenticatedUser: User | null = USERS_MOCK[0];
 
   getAuthenticatedUser(): User | null {
     return this.authenticatedUser;
-  }
-
-  setAuthenticatedUser(user: User | null): void {
-    this.authenticatedUser = user;
   }
 }
