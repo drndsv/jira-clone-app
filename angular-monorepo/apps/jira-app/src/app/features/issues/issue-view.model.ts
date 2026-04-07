@@ -1,4 +1,4 @@
-import { Issue } from './issue.model';
+import { Issue } from '../../core/models/issue.model';
 
 export type IssueViewModel = {
   issue: Issue;

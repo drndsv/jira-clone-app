@@ -4,9 +4,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TuiLink } from '@taiga-ui/core';
 import { map, Observable, switchMap } from 'rxjs';
 
-import { IssueViewModel } from '../../../../core/models/issue-view.model';
 import { Issue } from '../../../../core/models/issue.model';
 import { DataService } from '../../../../core/services/data.service';
+import { IssueViewModel } from '../../issue-view.model';
 
 
 @Component({
