@@ -4,11 +4,16 @@ import { adminGuard } from '../../core/guards/admin.guard';
 
 export const ADMIN_ROUTES: Route[] = [
   {
-    path: 'users',
+    path: '',
     canActivate: [adminGuard],
     children: [
       {
         path: '',
+        pathMatch: 'full',
+        redirectTo: 'users',
+      },
+      {
+        path: 'users',
         loadComponent: () =>
           import('./pages/users-list/users-list.component').then(
             (m) => m.UsersListComponent,
