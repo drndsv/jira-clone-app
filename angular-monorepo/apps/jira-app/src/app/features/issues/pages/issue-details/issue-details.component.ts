@@ -8,7 +8,6 @@ import { Issue } from '../../../../core/models/issue.model';
 import { DataService } from '../../../../core/services/data.service';
 import { IssueViewModel } from '../../issue-view.model';
 
-
 @Component({
   selector: 'app-issue-details',
   imports: [TuiLink, RouterLink, AsyncPipe],

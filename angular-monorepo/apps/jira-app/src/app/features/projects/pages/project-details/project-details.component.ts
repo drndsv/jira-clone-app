@@ -7,8 +7,6 @@ import { map, Observable, switchMap } from 'rxjs';
 import { Project } from '../../../../core/models/project.model';
 import { DataService } from '../../../../core/services/data.service';
 
-
-
 @Component({
   selector: 'app-project-details',
   imports: [AsyncPipe, TuiLink, RouterLink, TuiButton],
