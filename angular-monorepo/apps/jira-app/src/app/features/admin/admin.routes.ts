@@ -1,8 +1,11 @@
 import { Route } from '@angular/router';
 
+import { adminGuard } from '../../core/guards/admin.guard';
+
 export const ADMIN_ROUTES: Route[] = [
   {
     path: 'users',
+    canActivate: [adminGuard],
     children: [
       {
         path: '',
