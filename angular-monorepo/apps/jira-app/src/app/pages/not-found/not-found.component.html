@@ -1,2 +1,28 @@
-<h1>404</h1>
-<p>Page not found</p>
+<section class="page">
+  <div class="not-found-card">
+    <img
+      class="not-found-card__image"
+      ngSrc="/assets/dog-404.jpg"
+      alt="Page not found"
+      height="675" width="675" />
+
+    <p class="not-found-card__code">404</p>
+
+    <h1 class="not-found-card__title">Page not found</h1>
+
+    <p class="not-found-card__text">
+      The page you are looking for does not exist or has been moved
+    </p>
+
+    <div class="not-found-card__actions">
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/projects']"
+        type="button"
+        [textContent]="'Back to projects'"
+      ></button>
+    </div>
+  </div>
+</section>

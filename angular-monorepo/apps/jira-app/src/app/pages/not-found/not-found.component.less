@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  text-align: center;
+
+  &__image {
+    width: 240px;
+    height: auto;
+    margin: 0 auto 16px;
+    display: block;
+    opacity: 0.9;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  &__code {
+    margin: 0 0 8px;
+    font: var(--tui-typography-body-m);
+    font-weight: 650;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &__title {
+    margin: 0 0 12px;
+    font: var(--tui-typography-heading-h3);
+  }
+
+  &__text {
+    margin: 0 0 24px;
+    color: #6b7280;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+  }
+}
