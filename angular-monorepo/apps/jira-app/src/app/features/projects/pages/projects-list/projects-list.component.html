@@ -1,0 +1,47 @@
+<section class="page">
+  <div class="page__header">
+    <div>
+      <p class="page__eyebrow">Jira clone</p>
+      <h1 class="page__title">Projects</h1>
+      <p class="page__subtitle">List of all available projects</p>
+    </div>
+  </div>
+
+  @if (projects$ | async; as projects) {
+    @if (projects.length > 0) {
+      <div class="projects-grid">
+        @for (project of projects; track trackByProjectId(project)) {
+          <article class="project-card">
+            <div class="project-card__content">
+              <p class="project-card__id">{{ project.id }}</p>
+              <h2 class="project-card__title">{{ project.name }}</h2>
+            </div>
+
+            <div class="project-card__actions">
+              <a tuiLink [routerLink]="['/projects', project.id]">
+                Open project
+              </a>
+
+              <button
+                tuiButton
+                type="button"
+                appearance="secondary"
+                size="m"
+                [routerLink]="['/projects', project.id, 'issues']"
+              >
+                View issues
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h2 class="empty-state__title">No projects found</h2>
+        <p class="empty-state__text">
+          There are no projects to display right now.
+        </p>
+      </div>
+    }
+  }
+</section>

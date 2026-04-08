@@ -1,0 +1,101 @@
+:host {
+  display: block;
+}
+
+.page {
+  padding: 24px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  &__eyebrow {
+    margin: 8px 0 0;
+    font: var(--tui-font-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+  }
+
+  &__title {
+    margin: 0;
+    font: var(--tui-typography-heading-h3);
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: #6b7280;
+  }
+
+  &__back {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+}
+
+.issues-list {
+  display: grid;
+  gap: 16px;
+}
+
+.issue-card {
+  display: flex;
+  max-width: 560px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  &__content {
+    min-width: 0;
+  }
+
+  &__key {
+    margin: 0 0 8px;
+    font: var(--tui-font-text-s);
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    font: var(--tui-typography-heading-h6);
+    font-weight: 600;
+  }
+
+  &__actions {
+    flex-shrink: 0;
+  }
+}
+
+.empty-state {
+  padding: 32px;
+  border: 1px dashed #d1d5db;
+  border-radius: 20px;
+  background: #ffffff;
+
+  &__title {
+    margin: 0 0 8px;
+    font: var(--tui-typography-heading-h5);
+  }
+
+  &__text {
+    margin: 0;
+    color: #6b7280;
+  }
+}
+
+@media (max-width: 768px) {
+  .issue-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

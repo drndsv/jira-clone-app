@@ -1,0 +1,32 @@
+<section class="page">
+  <tui-block-status class="not-found-card" [card]="true">
+    <img
+      tuiSlot="top"
+      class="not-found-card__image"
+      ngSrc="/assets/dog-404.jpg"
+      alt="Page not found"
+      width="675"
+      height="675"
+    />
+
+    <p class="not-found-card__code">404</p>
+
+    <h1 class="not-found-card__title">Page not found</h1>
+
+    <p class="not-found-card__text">
+      The page you are looking for does not exist or has been moved
+    </p>
+
+    <button
+      class="not-found-card__button"
+      tuiButton
+      appearance="secondary"
+      size="m"
+      iconStart="@tui.arrow-left"
+      [routerLink]="['/projects']"
+      type="button"
+    >
+      Back to projects
+    </button>
+  </tui-block-status>
+</section>

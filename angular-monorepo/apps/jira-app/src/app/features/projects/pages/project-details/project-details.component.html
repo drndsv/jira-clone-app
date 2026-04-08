@@ -1,0 +1,55 @@
+<section class="page">
+  @if (project$ | async; as project) {
+    <div class="page__header">
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/projects']"
+        type="button"
+        [textContent]="'Back to projects'"
+      ></button>
+      <p class="page__eyebrow">Project details</p>
+      <h1 class="page__title">{{ project.name }}</h1>
+      <p class="page__subtitle">Project key: {{ project.id }}</p>
+    </div>
+
+    <article class="details-card">
+      <div class="details-card__row">
+        <span class="details-card__label">ID</span>
+        <span class="details-card__value">{{ project.id }}</span>
+      </div>
+
+      <div class="details-card__row">
+        <span class="details-card__label">Name</span>
+        <span class="details-card__value">{{ project.name }}</span>
+      </div>
+
+      <div class="details-card__actions">
+        <button
+          tuiButton
+          type="button"
+          appearance="secondary"
+          size="m"
+          [routerLink]="['/projects', project.id, 'issues']"
+        >
+          View issues
+        </button>
+      </div>
+    </article>
+  } @else {
+    <div class="empty-state">
+      <h2 class="empty-state__title">Project not found</h2>
+      <p class="empty-state__text">We could not find the requested project.</p>
+
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/projects']"
+        type="button"
+        [textContent]="'Go back to projects'"
+      ></button>
+    </div>
+  }
+</section>

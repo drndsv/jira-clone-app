@@ -1,0 +1,51 @@
+<section class="page">
+  @if (projectId$ | async; as projectId) {
+    <div class="page__header">
+      <button
+        class="page__back"
+        iconStart="@tui.arrow-left"
+        tuiLink
+        [routerLink]="['/projects', projectId]"
+        type="button"
+        [textContent]="'Back to project'"
+      ></button>
+      <p class="page__eyebrow">Project issues</p>
+      <h1 class="page__title">Issues for {{ projectId }}</h1>
+      <p class="page__subtitle">Tasks related to the selected project</p>
+    </div>
+
+    @if (issues$ | async; as issues) {
+      @if (issues.length > 0) {
+        <div class="issues-list">
+          @for (issue of issues; track trackByIssueKey($index, issue)) {
+            <article class="issue-card">
+              <div class="issue-card__content">
+                <p class="issue-card__key">{{ getIssueKey(issue) }}</p>
+                <h2 class="issue-card__title">{{ issue.name }}</h2>
+              </div>
+
+              <div class="issue-card__actions">
+                <button
+                  tuiButton
+                  type="button"
+                  appearance="secondary"
+                  size="m"
+                  [routerLink]="['/browse', getIssueKey(issue)]"
+                >
+                  Open issue
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h2 class="empty-state__title">No issues found</h2>
+          <p class="empty-state__text">
+            This project does not have any issues yet.
+          </p>
+        </div>
+      }
+    }
+  }
+</section>

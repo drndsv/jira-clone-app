@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border: 1px dashed #d1d5db;
+  border-radius: 20px;
+  background: #ffffff;
+
+  &__eyebrow {
+    margin: 0 0 8px;
+    font: var(--tui-font-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+  }
+
+  &__title {
+    margin: 0 0 12px;
+    font: var(--tui-typography-heading-h3);
+  }
+
+  &__text {
+    margin: 0 0 24px;
+    color: #6b7280;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-start;
+  }
+}
